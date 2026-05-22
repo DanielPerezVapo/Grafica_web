@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from scipy import stats
 import base64
 from io import BytesIO
+import os
 from flask import Flask, jsonify
 import warnings
 warnings.filterwarnings('ignore')
@@ -140,8 +141,8 @@ def api_analizar():
 
 if __name__ == '__main__':
     print("\n✅ Abriendo en http://localhost:8080\n")
-    puerto = int(os.environ.get("PORT", 8080))
-    app.run(host="0.0.0.0", port=puerto)
+    port = int(os.environ.get("PORT", 8080))
+    app.run(host="0.0.0.0", port=port)
 
     while True:
      time.sleep(3600)
